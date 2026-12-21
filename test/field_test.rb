@@ -473,6 +473,71 @@ class FieldTest < Test::Unit::TestCase
     assert_equal 'Patricia Palagi', authors.first[:name]
   end
 
+  test 'do not duplicate authors' do
+    json = %(
+[{
+  "@context": "https://schema.org/",
+  "@type": "LearningResource",
+  "@id": "https://example.org/material1",
+  "http://purl.org/dc/terms/conformsTo": {
+   "@id": "https://bioschemas.org/profiles/TrainingMaterial/1.0-RELEASE",
+   "@type": "CreativeWork"
+  },
+  "name": "Material Number 1",
+  "description": "An example material",
+  "keywords": [
+   "Test"
+  ],
+  "url": "https://example.org/material1",
+  "license": "https://spdx.org/licenses/MIT",
+  "learningResourceType": "workshop",
+  "author": [
+   {
+    "@type": "Person",
+    "name": "Josiah Carberry",
+    "@id": "https://orcid.org/0000-0002-1825-0097"
+   },
+   {
+    "@type": "Person",
+    "name": "Someone Else"
+   }
+  ]
+ },
+ {
+  "@context": "https://schema.org/",
+  "@type": "LearningResource",
+  "@id": "https://example.org/material2",
+  "http://purl.org/dc/terms/conformsTo": {
+   "@id": "https://bioschemas.org/profiles/TrainingMaterial/1.0-RELEASE",
+   "@type": "CreativeWork"
+  },
+  "name": "Material Number 2",
+  "description": "An example material",
+  "keywords": [
+   "Test"
+  ],
+  "url": "https://example.org/material2",
+  "license": "https://spdx.org/licenses/MIT",
+  "learningResourceType": "workshop",
+  "author": [
+   {
+    "@type": "Person",
+    "name": "Carberry, Josiah",
+    "@id": "https://orcid.org/0000-0002-1825-0097"
+   },
+   {
+    "@type": "Person",
+    "name": "Somebody Else"
+   }
+  ]
+}])
+
+    authors = learning_resource_extractor(json).send(:extract_people, RDF::Vocab::SCHEMA.author)
+    assert_equal 2, authors.length
+    assert_equal 'Josiah Carberry', authors.first[:name]
+    assert_equal '0000-0002-1825-0097', authors.first[:orcid]
+  end
+
   test 'extract instructors' do
     json = %(
 [{
