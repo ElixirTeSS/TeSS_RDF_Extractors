@@ -499,11 +499,6 @@ class FieldTest < Test::Unit::TestCase
    },
    {
     "@type": "Person",
-    "name": "Carberry, Josiahs",
-    "@id": "https://orcid.org/0000-0002-1825-0097"
-   },
-   {
-    "@type": "Person",
     "name": "Someone Else"
    }
   ]
@@ -527,7 +522,7 @@ class FieldTest < Test::Unit::TestCase
   "author": [
    {
     "@type": "Person",
-    "name": "Josiah Carberry",
+    "name": "Carberry, Josiah",
     "@id": "https://orcid.org/0000-0002-1825-0097"
    },
    {
