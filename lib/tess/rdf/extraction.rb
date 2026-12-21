@@ -125,7 +125,7 @@ module Tess
             end
           end
           p
-        end.compact.uniq { |p| p[:orcid] || p[:identifier] || Object.new }
+        end.compact.uniq { |p| p[:orcid] || Object.new }
       end
 
       def extract_contact(predicate, subject: resource)
